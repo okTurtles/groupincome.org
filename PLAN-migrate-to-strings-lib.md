@@ -55,7 +55,8 @@ For steps 1–5, the only expected differences are items 1 and 3 above (the Fren
 - Keep the `tableLoaders` map (it is still where a locale is registered, and `supportedLangCodes` comes from it). Add `setTranslationLoaders(tableLoaders)`.
 - Delete `translationTables`, `loadTranslationTable`, `replaceArgs`, `LTags`, `useTranslation`, `argsRegex` and the `TranslationFn` type.
 - Re-export them from the library, so no caller changes in this step:
-  `export { L, LTags, loadTranslationTable, useTranslation, type TranslationFn } from '@okturtles/strings'`
+  `export { LTags, loadTranslationTable, useTranslation, type TranslationFn } from '@okturtles/strings'`
+  Do **not** re-export the core `L` or `setLanguage`. We never call `setLanguage()` (the build renders every locale in one process, so a global language would leak between pages), so the core `L` always shows English. Always get a translator with `useTranslation(locale)` (Astro) or `useL()` (Vue).
   This also follows the README's "register the loaders in one module" advice: everything that imports `@/i18n/utils` (the middleware, `_app.ts`, the pages) registers the loaders first.
 - `src/env.d.ts`: `Locals.L` uses `import('./i18n/utils').TranslationFn`. Nothing sets `Astro.locals.L`, so delete the field.
 

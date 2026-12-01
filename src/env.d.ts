@@ -7,7 +7,6 @@ declare namespace App {
     locale?: string;
     langDir?: import('./types').LangDir;
     isBlogpost?: boolean;
-    L?: import('./i18n/utils').TranslationFn;
   }
 }
 
