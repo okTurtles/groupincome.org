@@ -3,7 +3,7 @@ import Layout from '@/layouts/DefaultLayout.astro';
 import Donate from '@/components/Donate.vue'
 import { resolvePath } from '@/utils/helpers.js'
 import { getDynamicRoutes, LTags } from '@/i18n/utils'
-import I18n from '@/i18n/i18n.astro'
+import I18n from '@okturtles/strings/astro'
 
 export async function getStaticPaths() {
   return getDynamicRoutes()

@@ -1,7 +1,7 @@
 import type { App } from 'vue'
+import { StringsPlugin } from '@okturtles/strings/vue'
 import { resolvePath, imgPathToSrcSet } from '@/utils/helpers.js'
 import { useTranslation, loadTranslationTable } from '@/i18n/utils'
-import I18n from '@/i18n/i18n.vue'
 import { LKey, LocaleKey, LangDirKey, IsBlogpostKey } from '@/composables/translations'
 import type { LangDir } from '@/types'
 
@@ -50,7 +50,7 @@ export default async (app: App) => {
   })
 
   // global components
-  app.component('I18n', I18n)
+  app.use(StringsPlugin)
 
   const locale = getLang()
   await loadTranslationTable(locale)
