@@ -25,9 +25,10 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useL } from '@okturtles/strings/vue'
 import { isNavigationOpen, closeNavigation } from '../store.ts';
 import { useStore } from '@nanostores/vue';
-import { useL, useIsBlogpost } from '@/composables/translations';
+import { useIsBlogpost } from '@/composables/translations';
 import LanguageSwitch from '@/components/LanguageSwitch.vue';
 
 type NavMenuItem = {

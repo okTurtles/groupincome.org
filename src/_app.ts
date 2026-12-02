@@ -1,8 +1,9 @@
 import type { App } from 'vue'
 import { StringsPlugin } from '@okturtles/strings/vue'
 import { resolvePath, imgPathToSrcSet } from '@/utils/helpers.js'
-import { useTranslation, loadTranslationTable } from '@/i18n/utils'
-import { LKey, LocaleKey, LangDirKey, IsBlogpostKey } from '@/composables/translations'
+// Imported from @/i18n/utils, not from the library: importing it registers the translation loaders.
+import { loadTranslationTable, useTranslation } from '@/i18n/utils'
+import { LocaleKey, LangDirKey, IsBlogpostKey } from '@/composables/translations'
 import type { LangDir } from '@/types'
 
 // This is a flag to check whether this file runs during compilation time(NodeJS environment) or runtime(Browser context).
@@ -49,15 +50,12 @@ export default async (app: App) => {
     resolvePath
   })
 
-  // global components
-  app.use(StringsPlugin)
-
   const locale = getLang()
   await loadTranslationTable(locale)
-  const L = useTranslation(locale)
+  // Registers <i18n>, adds L and LTags to templates, and provides this locale's L to useL().
+  app.use(StringsPlugin, { L: useTranslation(locale) })
 
   // global provides (reference: https://vuejs.org/guide/components/provide-inject.html#app-level-provide)
-  app.provide(LKey, L)
   app.provide(LocaleKey, locale)
   app.provide(LangDirKey, getLangDir())
   app.provide(IsBlogpostKey, getIsBlogpost())

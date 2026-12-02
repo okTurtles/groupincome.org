@@ -37,7 +37,8 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { LTags } from '@/i18n/utils'
-import { useL, useIsRTL } from '@/composables/translations'
+import { useL } from '@okturtles/strings/vue'
+import { useIsRTL } from '@/composables/translations'
 
 type FaqItem = {
   question: string

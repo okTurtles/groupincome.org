@@ -68,7 +68,7 @@
 <script setup lang="ts">
 import { ref, watch, useTemplateRef } from 'vue'
 import NewsLetterWarningModal from '@/components/modals/NewsLetterWarningModal.vue'
-import { useL } from '@/composables/translations'
+import { useL } from '@okturtles/strings/vue'
 import { validateEmail } from '@/utils/helpers.js'
 import { openModal } from '@/store'
 

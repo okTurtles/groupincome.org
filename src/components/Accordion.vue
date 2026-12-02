@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useL } from '@/composables/translations'
+import { useL } from '@okturtles/strings/vue'
 
 type AccordionItem = {
   title: string

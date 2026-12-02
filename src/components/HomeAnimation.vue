@@ -162,7 +162,8 @@
 
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
-import { useL, useIsRTL } from '@/composables/translations'
+import { useL } from '@okturtles/strings/vue'
+import { useIsRTL } from '@/composables/translations'
 import Swoosh from './graphics/Swoosh.vue'
 import Sides from './graphics/Sides.vue'
 import GetStarted from './GetStarted.vue'
