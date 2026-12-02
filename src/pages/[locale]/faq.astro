@@ -3,7 +3,7 @@ import Layout from '@/layouts/DefaultLayout.astro';
 import FAQ from '@/components/FAQ.vue'
 import { resolvePath } from '@/utils/helpers.js'
 import { useTranslation, getDynamicRoutes } from '@/i18n/utils'
-import I18n from '@/i18n/i18n.astro'
+import I18n from '@okturtles/strings/astro'
 
 const { locale } = Astro.locals
 const L = useTranslation(locale)

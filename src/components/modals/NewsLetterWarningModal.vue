@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import ModalTemplate from './ModalTemplate.vue'
-import { useL } from '@/composables/translations'
+import { useL } from '@okturtles/strings/vue'
 
 const L = useL()
 const modalTitle = L('Sorry Gmail users!')

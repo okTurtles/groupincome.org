@@ -42,7 +42,8 @@
 </template>
 
 <script setup lang="ts">
-import { useL, useLocale } from '@/composables/translations'
+import { useL } from '@okturtles/strings/vue'
+import { useLocale } from '@/composables/translations'
 import { resolvePath } from '@/utils/helpers.js'
 
 const L = useL()
