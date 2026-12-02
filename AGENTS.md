@@ -38,7 +38,7 @@ This matters because all asset paths must go through `resolvePath()` (see below)
 - Markdown and MDX go through the `unified()` processor from `@astrojs/markdown-remark` (`markdown.processor` in `astro.config.mjs`). Add remark/rehype plugins there.
 - **Vue 3** powers interactive island components (Header, Footer, Navigation, HomeAnimation, etc.)
 - Vue components are hydrated with `client:load` or `client:only="vue"` directives
-- The Vue app entry point is `src/_app.ts` (registered via `@astrojs/vue` integration), which sets up custom directives and mixins
+- The Vue app entry point is `src/_app.ts` (registered via `@astrojs/vue` integration), which sets up custom directives and mixins, loads the page's translation table and installs `StringsPlugin` (see "Translations")
 - State management uses **nanostores** (`src/store.ts`) — atoms for navigation open/close, fundraiser banner, and a modal stack
 
 ### Path Aliases
@@ -113,7 +113,15 @@ Blog posts show comments from an [isso](https://isso-comments.de/) server outsid
 
 ## Translations
 
-The English text is the translation key. `src/i18n/utils.ts` loads `strings/<language>.json`. The [okTurtles/strings](https://github.com/okTurtles/strings) tool makes these files from the `strings/<language>.strings` files. Never edit the `.json` files or `english.strings`.
+The English text is the translation key. The [okTurtles/strings](https://github.com/okTurtles/strings) tool makes the `strings/<language>.json` files from the `strings/<language>.strings` files. Never edit the `.json` files or `english.strings`. `docs/LOCALIZATION.md` explains how to add a language.
+
+The site translates with [`@okturtles/strings`](https://github.com/okTurtles/strings-js#readme):
+
+- `src/i18n/utils.ts` registers the loader of each `.json` file (`tableLoadersMap`) with `setTranslationLoaders()`. Import `LTags`, `useTranslation` and `loadTranslationTable` from `@/i18n/utils`, not from the library, so the loaders are registered first.
+- In `.astro` files: `import I18n from '@okturtles/strings/astro'` and `const L = useTranslation(Astro.locals.locale)`. `<I18n>` reads `Astro.locals.locale`, which `src/middleware.ts` sets after it loads the table.
+- In Vue components: `<i18n>` and `L` in templates, `const L = useL()` (from `@okturtles/strings/vue`) in `<script setup>`. `_app.ts` provides the translator of the island's locale with `app.use(StringsPlugin, { L: useTranslation(locale) })`.
+- Never use the library's own `L` or `setLanguage()`. The build renders every locale in one process, so we never set a global language, and the library's `L` always shows English.
+- The `strings` tool reads source code, so it only finds a string literal in `L('...')` (the function must be named `L`) and the text between `<i18n>`/`<I18n>` tags, not the `text` prop. Add `is:raw` to `<I18n>` when the text has `{placeholders}`.
 
 1. After you change English text, run `strings.linux src` (on macOS: `strings.mac src`) from the project root.
 2. In each `<language>.strings`, replace the English value of each `/* MISSING TRANSLATION */` entry that you added or changed. Do not translate `/* Not currently used */` entries. Some older missing entries (for example `Github`, `Paypal`) stay in English on purpose.

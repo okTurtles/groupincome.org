@@ -45,19 +45,21 @@ Both the `.strings` and the `.json` files are committed to the repo.
 
 There are three variables to update in `src/i18n/utils.ts`:
 
-1. `tableLoaders`
+1. `tableLoadersMap`
 
 Add the `.json` import to the map:
 
 ```ts
-const tableLoaders = {
+const tableLoadersMap = {
   'ko': ...,
   'fr': ...,
   'es': () => import('../../strings/spanish.json').then(module => module.default)
 }
 ```
 
-Note that these are lazy dynamic imports on purpose — each translation table is ~75KB, so they're loaded on demand rather than bundled into every page.
+Note that these are lazy dynamic imports on purpose — each translation table is 60–95KB, so they're loaded on demand rather than bundled into every page.
+
+The file passes this map to `setTranslationLoaders()` of `@okturtles/strings`, so the library knows where each table is. Importing anything from `src/i18n/utils.ts` does that, which is why `LTags`, `useTranslation` and `loadTranslationTable` are imported from there and not from the library.
 
 2. `languageDisplayNames`
 
@@ -87,7 +89,7 @@ export const flagEmojiMap = {
 
 > **Right-to-left languages** (Hebrew, Arabic, Persian, Urdu) need a fourth variable, `rtlLangCodes`, plus a round of layout work. Finish the steps below first, then see [Adding a right-to-left (RTL) language](#adding-a-right-to-left-rtl-language).
 
-Adding the locale key to `tableLoaders` is what registers it: `supportedLangCodes` is derived from that map, so everything else follows automatically, including:
+Adding the locale key to `tableLoadersMap` is what registers it: `supportedLangCodes` is derived from that map, so everything else follows automatically, including:
 
 - the `/es/...` routes (via `getDynamicRoutes()`)
 - the language dropdown in the header (`components/LanguageSwitch.vue`)
