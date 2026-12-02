@@ -1,5 +1,5 @@
 import { setTranslationLoaders } from '@okturtles/strings'
-export { LTags, loadTranslationTable, useTranslation, type TranslationFn } from '@okturtles/strings'
+export { LTags, loadTranslationTable, useTranslation } from '@okturtles/strings'
 
 const tableLoadersMap: Record<string, () => Promise<any>> = {
   'ko': () => import('../../strings/korean.json').then(module => module.default),
