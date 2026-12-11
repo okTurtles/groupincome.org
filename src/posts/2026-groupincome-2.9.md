@@ -14,6 +14,22 @@ categories:
 
 With each release, Group Income moves further beyond its experimental roots. We are building a rock-solid foundation — not just for Group Income itself, but for an entire ecosystem of software to come. This release is another major step in that direction.
 
+### Official Docker Release
+
+Group Income 2.9 is the first release that makes it trivial to self-host Group Income.
+
+You can run this release by fetching `okturtles/groupincome:2.9.3` [from DockerHub](https://hub.docker.com/r/okturtles/groupincome).
+
+<img src="/wp-content/uploads/2026/12/dgi.jpg" class="aligncenter" width="987" alt="Group Income logo next to docker logo." />
+
+### Served by an Independent Chelonia
+
+Group Income 2.9 is the first release of Group Income to be served by a 100% independent Chelonia.
+
+Chelonia — the framework that powers Group Income — is not yet officially released, but this brings us much closer to that goal.
+
+Previously, the two projects were much more integrated. Now, they're fully separate.
+
 ### Robustness and polish
 
 We resolved several bugs that could cause messages to appear unsent or fail to arrive. (If you notice any remaining edge cases, please let us know!)
