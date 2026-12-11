@@ -22,7 +22,7 @@ You can run this release by fetching `okturtles/groupincome:2.9.3` [from DockerH
 
 <a href="https://hub.docker.com/r/okturtles/groupincome"><img src="/wp-content/uploads/2026/12/dgi.jpg" class="aligncenter" width="987" alt="Group Income logo next to docker logo." /></a>
 
-### Served by an Independent Chelonia
+### Served by an independent Chelonia
 
 Group Income 2.9 is the first release of Group Income to be served by a 100% independent Chelonia.
 
