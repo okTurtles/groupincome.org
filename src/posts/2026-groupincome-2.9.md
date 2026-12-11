@@ -20,7 +20,7 @@ Group Income 2.9 is the first release that makes it trivial to self-host Group I
 
 You can run this release by fetching `okturtles/groupincome:2.9.3` [from DockerHub](https://hub.docker.com/r/okturtles/groupincome).
 
-<img src="/wp-content/uploads/2026/12/dgi.jpg" class="aligncenter" width="987" alt="Group Income logo next to docker logo." />
+<a href="https://hub.docker.com/r/okturtles/groupincome"><img src="/wp-content/uploads/2026/12/dgi.jpg" class="aligncenter" width="987" alt="Group Income logo next to docker logo." /></a>
 
 ### Served by an Independent Chelonia
 
