@@ -122,7 +122,7 @@ These are just a few highlights of this release. Here is everything new in this 
 
 **Bugfixes**
 
-- Chat messages no longer appear out of order when others arrive while yours is sending
+- Chat messages no longer appear out of order when others arrive while one is sending
 - Messages sent after waking from sleep or a network change no longer stay pending and vanish
 - Messages that can't be sent now go back into the message box instead of being lost
 - "Resend message" now sends a failed message only once
