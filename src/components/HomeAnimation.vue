@@ -38,6 +38,13 @@
               referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
           </div>
 
+          <div class="c-video-wrapper">
+            <GiVideoPlayerNew class="has-deep-box-shadow"
+              src='/videos/group_income_animation_v2_1080p.mp4'
+              poster='/videos/group_income_animation_v2_1080p.webp'
+              mimeType='video/mp4' />
+          </div>
+
           <i18n tag="p" class="is-subtitle c-main-para">Private community software with a financial safety net, so you can focus on what matters.</i18n>
 
           <div class="scroll-btn-container">
@@ -169,6 +176,7 @@ import Sides from './graphics/Sides.vue'
 import GetStarted from './GetStarted.vue'
 import ScrollDownArrow from './ScrollDownArrow.vue'
 import GiVideoPlayer from './video-player/GiVideoPlayer.vue'
+import GiVideoPlayerNew from './video-player/GiVideoPlayerNew.vue'
 
 const L = useL()
 const isRTL = useIsRTL()
