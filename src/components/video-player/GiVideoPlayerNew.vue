@@ -1,25 +1,20 @@
 <template>
-<div class="video-player-container">
+<div class="c-video-player-container">
   <video-player class="c-player" ref="player">
-    <media-container class="c-container">
-      <video ref="videoEl" playsinline>
+    <media-container class="c-media-container">
+      <video class="c-video" ref="videoEl" playsinline :poster="resolvedPoster">
         <source :src="resolvedSrc" :type="mimeType" />
       </video>
 
-      <!-- Shows the poster until playback starts. The <img> has its own src, so the poster is in the server-rendered HTML too. -->
-      <media-poster v-if="resolvedPoster" class="c-poster">
-        <img :src="resolvedPoster" alt="" />
-      </media-poster>
-
       <media-gesture class="c-gesture" type="tap" pointer="mouse" action="togglePaused"></media-gesture>
 
-      <media-play-button class="c-play-button">
+      <media-play-button class="c-play-button is-large">
         <i class="icon-play"></i>
       </media-play-button>
 
       <media-controls class="c-controls">
         <media-controls-content class="c-controls-content">
-          <media-play-button class="c-play-button">
+          <media-play-button class="c-play-button is-inline">
             <i class="icon-play c-when-paused"></i>
             <i class="icon-pause c-when-playing"></i>
           </media-play-button>
@@ -64,7 +59,6 @@
 <script setup lang="ts">
 import '@videojs/html/video/player'
 import '@videojs/html/ui/container'
-import '@videojs/html/ui/poster'
 import '@videojs/html/ui/gesture'
 import '@videojs/html/ui/controls'
 import '@videojs/html/ui/controls-content'
@@ -102,25 +96,35 @@ const resolvedPoster = computed<string | undefined>(() => props.poster ? resolve
 </script>
 
 <style lang="scss" scoped>
-.c-container {
-  position: relative;
+.c-video-player-container {
+  // Define the theme variables for the video player
+  --player-container-bg-color: #000;
+  --player-controls-text-color: #fff;
+  --player-feature-color: var(--primary_0);
+  --player-slider-buffer-bg-color: rgba(255, 255, 255, 0.25);
+  --player-slider-track-bg-color: rgba(255, 255, 255, 0.25);
+  --player-slider-thumb-bg-color: #fff;
+  --player-slider-thumb-shadow: 0 1px 1px rgba(35, 40, 47, 0.15), 0 0 0 1px rgba(35, 40, 47, 0.2);
+  --player-controls-bg: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  --player-tooltip-bg-color: #fff;
+  --player-tooltip-text-color: #4a5464;
 }
 
-.c-poster {
-  position: absolute;
-  inset: 0;
+.c-player {
+  position: relative;
   display: block;
-  pointer-events: none;
+  width: 100%;
+}
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
+.c-media-container {
+  position: relative;
+  display: block;
+  width: 100%;
+  background-color: var(--player-container-bg-color);
+}
 
-  // Video.js sets [data-visible] until playback starts. Before Video.js loads (:not(:defined)), always show the poster.
-  .c-player:defined &:not([data-visible]) {
-    display: none;
-  }
+.c-video {
+  display: block;
+  width: 100%;
 }
 </style>

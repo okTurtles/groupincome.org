@@ -1,7 +1,6 @@
 export const VIDEOJS_ELEMENTS: string[] = [
   'video-player',
   'media-container',
-  'media-poster',
   'media-controls',
   'media-controls-content',
   'media-gesture',
