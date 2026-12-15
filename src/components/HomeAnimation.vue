@@ -21,7 +21,7 @@
           </h1> -->
 
           <div class="c-video-wrapper">
-             <VideoPlayer class="has-deep-box-shadow"
+             <GiVideoPlayer class="has-deep-box-shadow"
               src='/videos/group_income_animation_v2_1080p.mp4'
               poster='/videos/group_income_animation_v2_1080p.webp'
               mimeType='video/mp4' />
@@ -168,7 +168,7 @@ import Swoosh from './graphics/Swoosh.vue'
 import Sides from './graphics/Sides.vue'
 import GetStarted from './GetStarted.vue'
 import ScrollDownArrow from './ScrollDownArrow.vue'
-import VideoPlayer from './VideoPlayer.vue'
+import GiVideoPlayer from './GiVideoPlayer.vue'
 
 const L = useL()
 const isRTL = useIsRTL()
