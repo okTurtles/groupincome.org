@@ -12,6 +12,7 @@ import rehypeKatex from 'rehype-katex';
 import vue from "@astrojs/vue";
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { VIDEOJS_ELEMENTS } from '@/components/video-player/videojs-utils';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -72,7 +73,14 @@ export default defineConfig({
         locales: Object.fromEntries(sitemapLocales.map(locale => [locale, locale]))
       }
     }),
-    vue({ appEntrypoint: '/src/_app' })
+    vue({
+      appEntrypoint: '/src/_app',
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) => VIDEOJS_ELEMENTS.includes(tag)
+        }
+      }
+    })
   ],
   markdown: {
     // Astro 7 renders Markdown with Sätteri by default, which runs no remark/rehype plugins.

@@ -34,4 +34,4 @@ onMounted(async () => {
 })
 </script>
 
-<style lang="scss" src="../styles/components/plyr/_plyr_override.scss"></style>
+<style lang="scss" src="../../styles/components/plyr/_plyr_override.scss"></style>

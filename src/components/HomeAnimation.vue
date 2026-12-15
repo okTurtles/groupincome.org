@@ -168,7 +168,7 @@ import Swoosh from './graphics/Swoosh.vue'
 import Sides from './graphics/Sides.vue'
 import GetStarted from './GetStarted.vue'
 import ScrollDownArrow from './ScrollDownArrow.vue'
-import GiVideoPlayer from './GiVideoPlayer.vue'
+import GiVideoPlayer from './video-player/GiVideoPlayer.vue'
 
 const L = useL()
 const isRTL = useIsRTL()
