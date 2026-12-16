@@ -1,13 +1,14 @@
 <template>
 <media-i18n class="c-video-player-container">
   <!-- Translates the labels of the player controls. It follows the <html lang>. -->
-  <video-player class="c-player" ref="player">
+  <video-player class="c-player">
     <media-container class="c-media-container">
-      <video class="c-video" ref="videoEl" playsinline :poster="resolvedPoster">
+      <!-- When the video.js player isn't ready yet or fails to load, show the native controls as a fallback. -->
+      <video class="c-video" playsinline :controls="!isPlayerReady" :poster="resolvedPoster">
         <source :src="resolvedSrc" :type="mimeType" />
       </video>
 
-      <media-gesture class="c-gesture" type="tap" pointer="mouse" action="togglePaused" region="center"></media-gesture>
+      <media-gesture type="tap" pointer="mouse" action="togglePaused" region="center"></media-gesture>
       <media-gesture type="doubletap" action="toggleFullscreen" region="center"></media-gesture>
       <media-hotkey keys="Space" action="togglePaused"></media-hotkey>
       <media-hotkey keys="m" action="toggleMuted"></media-hotkey>
@@ -19,7 +20,7 @@
         <i class="icon-play"></i>
       </media-play-button>
 
-      <media-controls class="c-controls">
+      <media-controls>
         <media-controls-content class="c-controls-content">
           <media-play-button class="c-control-btn c-play-button">
             <i class="icon-play c-when-paused"></i>
@@ -64,9 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import type { VideoPlayerElement } from '@videojs/html/video'
-
-import { useTemplateRef, computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { resolvePath } from '@/utils/helpers.js'
 
 interface ComponentProps {
@@ -77,16 +76,17 @@ interface ComponentProps {
 
 const props = defineProps<ComponentProps>()
 
-const player = useTemplateRef<VideoPlayerElement>('player')
-const videoEl = useTemplateRef<HTMLVideoElement>('videoEl')
-
 const resolvedSrc = computed<string | undefined>(() => resolvePath(props.src))
 const resolvedPoster = computed<string | undefined>(() => props.poster ? resolvePath(props.poster) : undefined)
+
+// The video shows the native controls until Video.js has loaded, so it's still playable if the loading fails.
+const isPlayerReady = ref(false)
 
 onMounted(async () => {
   try {
     // Lazy-load the Video.js elements so that they don't become part of the initial JS of the page.
     await import('./videojs-elements')
+    isPlayerReady.value = true
   } catch (err) {
     console.error('Failed to load Video.js:', err)
   }
