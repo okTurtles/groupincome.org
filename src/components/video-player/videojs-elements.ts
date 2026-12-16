@@ -1,0 +1,22 @@
+// Each import registers the custom element(s) that the template of GiVideoPlayer.vue uses.
+// GiVideoPlayer.vue loads this file with a dynamic import(), to keep Video.js out of the initial JS of the page.
+// When you add an element here, also add its tag name to VIDEOJS_ELEMENTS in videojs-utils.ts.
+import '@videojs/html/i18n'
+import '@videojs/html/video/player'
+import '@videojs/html/ui/container'
+import '@videojs/html/ui/gesture'
+import '@videojs/html/ui/controls'
+import '@videojs/html/ui/controls-content'
+import '@videojs/html/ui/play-button'
+import '@videojs/html/ui/time-slider'
+import '@videojs/html/ui/slider-track'
+import '@videojs/html/ui/slider-buffer'
+import '@videojs/html/ui/slider-fill'
+import '@videojs/html/ui/slider-thumb'
+import '@videojs/html/ui/slider-value'
+import '@videojs/html/ui/time'
+import '@videojs/html/ui/mute-button'
+import '@videojs/html/ui/volume-slider'
+import '@videojs/html/ui/playback-rate-button'
+import '@videojs/html/ui/fullscreen-button'
+import '@videojs/html/ui/hotkey'

@@ -1,5 +1,6 @@
 <template>
-<div class="c-video-player-container">
+<media-i18n class="c-video-player-container">
+  <!-- Translates the labels of the player controls. It follows the <html lang>. -->
   <video-player class="c-player" ref="player">
     <media-container class="c-media-container">
       <video class="c-video" ref="videoEl" playsinline :poster="resolvedPoster">
@@ -59,32 +60,13 @@
       </media-controls>
     </media-container>
   </video-player>
-</div>
+</media-i18n>
 </template>
 
 <script setup lang="ts">
-import '@videojs/html/video/player'
-import '@videojs/html/ui/container'
-import '@videojs/html/ui/gesture'
-import '@videojs/html/ui/controls'
-import '@videojs/html/ui/controls-content'
-import '@videojs/html/ui/play-button'
-import '@videojs/html/ui/time-slider'
-import '@videojs/html/ui/slider-track'
-import '@videojs/html/ui/slider-buffer'
-import '@videojs/html/ui/slider-fill'
-import '@videojs/html/ui/slider-thumb'
-import '@videojs/html/ui/slider-value'
-import '@videojs/html/ui/time'
-import '@videojs/html/ui/mute-button'
-import '@videojs/html/ui/volume-slider'
-import '@videojs/html/ui/playback-rate-button'
-import '@videojs/html/ui/fullscreen-button'
-import '@videojs/html/ui/hotkey'
-
 import type { VideoPlayerElement } from '@videojs/html/video'
 
-import { useTemplateRef, computed } from 'vue'
+import { useTemplateRef, computed, onMounted } from 'vue'
 import { resolvePath } from '@/utils/helpers.js'
 
 interface ComponentProps {
@@ -101,6 +83,14 @@ const videoEl = useTemplateRef<HTMLVideoElement>('videoEl')
 const resolvedSrc = computed<string | undefined>(() => resolvePath(props.src))
 const resolvedPoster = computed<string | undefined>(() => props.poster ? resolvePath(props.poster) : undefined)
 
+onMounted(async () => {
+  try {
+    // Lazy-load the Video.js elements so that they don't become part of the initial JS of the page.
+    await import('./videojs-elements')
+  } catch (err) {
+    console.error('Failed to load Video.js:', err)
+  }
+})
 </script>
 
 <style lang="scss" scoped>
