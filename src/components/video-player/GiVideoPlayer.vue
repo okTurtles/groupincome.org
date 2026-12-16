@@ -6,7 +6,13 @@
         <source :src="resolvedSrc" :type="mimeType" />
       </video>
 
-      <media-gesture class="c-gesture" type="tap" pointer="mouse" action="togglePaused"></media-gesture>
+      <media-gesture class="c-gesture" type="tap" pointer="mouse" action="togglePaused" region="center"></media-gesture>
+      <media-gesture type="doubletap" action="toggleFullscreen" region="center"></media-gesture>
+      <media-hotkey keys="Space" action="togglePaused"></media-hotkey>
+      <media-hotkey keys="m" action="toggleMuted"></media-hotkey>
+      <media-hotkey keys="f" action="toggleFullscreen"></media-hotkey>
+      <media-hotkey keys="ArrowRight" action="seekStep" :value="10"></media-hotkey>
+      <media-hotkey keys="ArrowLeft" action="seekStep" :value="-10"></media-hotkey>
 
       <media-play-button class="c-play-button-large">
         <i class="icon-play"></i>
@@ -74,6 +80,8 @@ import '@videojs/html/ui/mute-button'
 import '@videojs/html/ui/volume-slider'
 import '@videojs/html/ui/playback-rate-button'
 import '@videojs/html/ui/fullscreen-button'
+import '@videojs/html/ui/hotkey'
+
 import type { VideoPlayerElement } from '@videojs/html/video'
 
 import { useTemplateRef, computed } from 'vue'
