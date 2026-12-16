@@ -1,14 +1,82 @@
 <template>
-<div class="video-player-container plyr_override">
-  <video ref="videoEl" playsinline controls :poster="resolvedPoster">
-    <source :src="resolvedSrc" :type="mimeType" />
-  </video>
+<div class="c-video-player-container">
+  <video-player class="c-player" ref="player">
+    <media-container class="c-media-container">
+      <video class="c-video" ref="videoEl" playsinline :poster="resolvedPoster">
+        <source :src="resolvedSrc" :type="mimeType" />
+      </video>
+
+      <media-gesture class="c-gesture" type="tap" pointer="mouse" action="togglePaused"></media-gesture>
+
+      <media-play-button class="c-play-button-large">
+        <i class="icon-play"></i>
+      </media-play-button>
+
+      <media-controls class="c-controls">
+        <media-controls-content class="c-controls-content">
+          <media-play-button class="c-control-btn c-play-button">
+            <i class="icon-play c-when-paused"></i>
+            <i class="icon-pause c-when-playing"></i>
+          </media-play-button>
+
+          <media-time-slider class="c-slider c-time-slider">
+            <media-slider-track class="c-slider-track">
+              <media-slider-buffer class="c-slider-buffer"></media-slider-buffer>
+              <media-slider-fill class="c-slider-fill"></media-slider-fill>
+            </media-slider-track>
+
+            <media-slider-thumb class="c-slider-thumb"></media-slider-thumb>
+            <media-slider-value class="c-slider-value" type="pointer"></media-slider-value>
+          </media-time-slider>
+
+          <media-time class="c-time" type="current"></media-time>
+
+          <media-mute-button class="c-control-btn c-mute-btn">
+            <i class="icon-volume-mute c-when-muted"></i>
+            <i class="icon-volume-up c-when-unmuted"></i>
+          </media-mute-button>
+
+          <media-volume-slider class="c-slider c-volume-slider">
+            <media-slider-track class="c-slider-track">
+              <media-slider-fill class="c-slider-fill"></media-slider-fill>
+            </media-slider-track>
+            <media-slider-thumb class="c-slider-thumb"></media-slider-thumb>
+          </media-volume-slider>
+
+          <media-playback-rate-button class="c-control-btn c-playback-rate-btn"></media-playback-rate-button>
+
+          <media-fullscreen-button class="c-control-btn c-fullscreen-btn">
+            <i class="icon-expand c-when-not-fullscreen"></i>
+            <i class="icon-compress c-when-fullscreen"></i>
+          </media-fullscreen-button>
+        </media-controls-content>
+      </media-controls>
+    </media-container>
+  </video-player>
 </div>
 </template>
 
 <script setup lang="ts">
-import { ref, useTemplateRef, computed, onMounted } from 'vue'
-import type Plyr from 'plyr'
+import '@videojs/html/video/player'
+import '@videojs/html/ui/container'
+import '@videojs/html/ui/gesture'
+import '@videojs/html/ui/controls'
+import '@videojs/html/ui/controls-content'
+import '@videojs/html/ui/play-button'
+import '@videojs/html/ui/time-slider'
+import '@videojs/html/ui/slider-track'
+import '@videojs/html/ui/slider-buffer'
+import '@videojs/html/ui/slider-fill'
+import '@videojs/html/ui/slider-thumb'
+import '@videojs/html/ui/slider-value'
+import '@videojs/html/ui/time'
+import '@videojs/html/ui/mute-button'
+import '@videojs/html/ui/volume-slider'
+import '@videojs/html/ui/playback-rate-button'
+import '@videojs/html/ui/fullscreen-button'
+import type { VideoPlayerElement } from '@videojs/html/video'
+
+import { useTemplateRef, computed } from 'vue'
 import { resolvePath } from '@/utils/helpers.js'
 
 interface ComponentProps {
@@ -19,19 +87,340 @@ interface ComponentProps {
 
 const props = defineProps<ComponentProps>()
 
+const player = useTemplateRef<VideoPlayerElement>('player')
 const videoEl = useTemplateRef<HTMLVideoElement>('videoEl')
-const player = ref<Plyr | null>(null)
 
 const resolvedSrc = computed<string | undefined>(() => resolvePath(props.src))
 const resolvedPoster = computed<string | undefined>(() => props.poster ? resolvePath(props.poster) : undefined)
 
-onMounted(async () => {
-  const { default: Plyr } = await import('plyr')
-  player.value = new Plyr(videoEl.value as HTMLElement, {
-    // Documentation for plyr options: https://www.npmjs.com/package/plyr#options
-    debug: false
-  })
-})
 </script>
 
-<style lang="scss" src="../../styles/components/plyr/_plyr_override.scss"></style>
+<style lang="scss" scoped>
+@use "../../styles/variables" as *;
+
+// Video.js UI components bring no styles of their own. They expose their state as data-* attributes
+// (e.g. [data-paused], [data-muted], [data-visible]) and the slider positions as CSS custom properties
+// (--media-slider-fill, --media-slider-buffer, --media-slider-pointer).
+// (Reference: node_modules/@videojs/html/docs/guides/build-your-own-skin.md)
+
+$slider-track-height: 0.3125rem;
+$slider-thumb-size: 0.825rem;
+
+@mixin focus-visible-styles {
+  // Reference for :focus-visible pseudo-class:
+  // https://www.thisdot.co/blog/understanding-the-difference-between-focus-and-focus-visible-in-css
+  outline: 1px dashed var(--player-feature-color);
+  outline-offset: 2px;
+}
+
+.c-video-player-container {
+  // Define the theme variables for the video player
+  --player-container-bg-color: #000;
+  --player-controls-text-color: #fff;
+  --player-feature-color: var(--green);
+  --player-slider-buffer-bg-color: rgba(255, 255, 255, 0.25);
+  --player-slider-track-bg-color: rgba(255, 255, 255, 0.25);
+  --player-slider-thumb-bg-color: #fff;
+  --player-slider-thumb-shadow: 0 1px 1px rgba(35, 40, 47, 0.15), 0 0 0 1px rgba(35, 40, 47, 0.2);
+  --player-controls-bg: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  --player-tooltip-bg-color: #fff;
+  --player-tooltip-text-color: #4a5464;
+}
+
+.c-video-player-container,
+.c-player {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.c-media-container {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--player-container-bg-color);
+  direction: ltr; // Media controls keep their left-to-right order on RTL pages too.
+}
+
+.c-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+// Video.js hides the controls that the device doesn't support with the 'hidden' attribute (e.g. volume on iOS).
+// Make sure the display rules below don't override it.
+[hidden] {
+  display: none !important;
+}
+
+// The controls are in the server-rendered HTML, but they don't work until Video.js has loaded.
+.c-player:not(:defined) {
+  .c-play-button-large,
+  .c-controls-content {
+    visibility: hidden;
+  }
+}
+
+// --- Large play button in the middle of the video ---
+
+.c-play-button-large {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding-left: 0.3125rem; // optical centering of the play icon
+  border-radius: 50%;
+  background-color: var(--player-feature-color);
+  color: var(--player-controls-text-color);
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.9;
+  transform: translate(-50%, -50%);
+  transition: opacity 300ms ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    @include focus-visible-styles;
+  }
+
+  &:not([data-paused]) {
+    display: none;
+  }
+}
+
+// --- Control bar ---
+
+.c-controls-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  column-gap: 0.25rem;
+  padding: 2rem 0.625rem 0.625rem;
+  background: var(--player-controls-bg);
+  color: var(--player-controls-text-color);
+  user-select: none;
+  transition:
+    opacity 300ms ease-in-out,
+    transform 300ms ease-in-out;
+
+  // Hide the controls while the user is idle, but keep them while one of them has keyboard focus.
+  &:not([data-visible]):not(:has(:focus-visible)) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(100%);
+  }
+
+  @include until($phone_narrow) {
+    padding: 1.25rem 0.3125rem 0.3125rem;
+  }
+}
+
+.c-control-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  border-radius: 0.25rem;
+  font-size: $size_5;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 300ms ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--player-feature-color);
+  }
+
+  &:focus-visible {
+    @include focus-visible-styles;
+  }
+}
+
+.c-time,
+.c-playback-rate-btn {
+  font-size: $size_6;
+  font-variant-numeric: tabular-nums;
+}
+
+.c-time {
+  flex-shrink: 0;
+  padding: 0 0.25rem;
+}
+
+.c-playback-rate-btn {
+  padding: 0 0.25rem;
+
+  &::after {
+    content: attr(data-rate) "\00D7"; // e.g. "1.5×"
+  }
+
+  // On narrow screens, give the time slider more room by hiding the less essential playback-rate control.
+  @include until($phone_narrow) {
+    display: none;
+  }
+}
+
+// --- Time slider + volume slider ---
+
+.c-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 1.25rem;
+  cursor: pointer;
+  touch-action: none;
+
+  &[data-disabled] {
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+.c-time-slider {
+  flex-grow: 1;
+  min-width: 0;
+  margin: 0 0.5rem;
+}
+
+.c-volume-slider {
+  flex: 0 1 5.625rem;
+  min-width: 3.75rem;
+  margin: 0 0.4375rem 0 0.3125rem;
+
+  @include phone {
+    min-width: 0;
+    max-width: 3.75rem;
+  }
+}
+
+.c-slider-track {
+  position: relative;
+  width: 100%;
+  height: $slider-track-height;
+  border-radius: calc(#{$slider-track-height} / 2);
+  background-color: var(--player-slider-track-bg-color);
+}
+
+.c-slider-buffer,
+.c-slider-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+}
+
+.c-slider-buffer {
+  width: var(--media-slider-buffer);
+  background-color: var(--player-slider-buffer-bg-color);
+}
+
+.c-slider-fill {
+  width: var(--media-slider-fill);
+  background-color: var(--player-feature-color);
+}
+
+.c-slider-thumb {
+  position: absolute;
+  left: var(--media-slider-fill);
+  width: $slider-thumb-size;
+  height: $slider-thumb-size;
+  border-radius: 50%;
+  background-color: var(--player-slider-thumb-bg-color);
+  box-shadow: var(--player-slider-thumb-shadow);
+  transform: translateX(-50%);
+
+  .c-slider[data-dragging] & {
+    box-shadow: var(--player-slider-thumb-shadow), 0 0 0 3px rgba(255, 255, 255, 0.5);
+  }
+
+  &:focus-visible {
+    @include focus-visible-styles;
+  }
+}
+
+// Tooltip above the time slider that shows the time at the mouse position.
+.c-slider-value {
+  position: absolute;
+  bottom: 100%;
+  left: var(--media-slider-pointer);
+  z-index: 3;
+  margin-bottom: 0.625rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: 0.25rem;
+  background-color: var(--player-tooltip-bg-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  color: var(--player-tooltip-text-color);
+  font-size: 0.825rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 0.625rem) scale(0.8);
+  transform-origin: 50% 100%;
+  transition: transform 200ms ease 100ms, opacity 200ms ease 100ms;
+
+  // Tooltip arrow
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    border-top: 4px solid var(--player-tooltip-bg-color);
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+    transform: translateX(-50%);
+  }
+
+  .c-time-slider[data-pointing] &,
+  .c-time-slider[data-dragging] & {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+// Each button holds one icon per state: show only the one that matches.
+.c-play-button:not([data-paused]) .c-when-paused,
+.c-play-button[data-paused] .c-when-playing,
+.c-mute-btn:not([data-muted]) .c-when-muted,
+.c-mute-btn[data-muted] .c-when-unmuted,
+.c-fullscreen-btn:not([data-fullscreen]) .c-when-fullscreen,
+.c-fullscreen-btn[data-fullscreen] .c-when-not-fullscreen {
+  display: none;
+}
+
+// Forced-colors mode (e.g. Windows high contrast) removes background colors: draw the shapes with borders instead.
+@media (forced-colors: active) {
+  .c-play-button-large,
+  .c-slider-track,
+  .c-slider-thumb {
+    border: 1px solid CanvasText;
+  }
+
+  .c-slider-fill {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+}
+</style>
