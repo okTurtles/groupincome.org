@@ -16,6 +16,10 @@ export const VIDEOJS_ELEMENTS: string[] = [
   'media-mute-button',
   'media-volume-slider',
   'media-playback-rate-button',
+  'media-menu',
+  'media-menu-content',
+  'media-menu-radio-item',
+  'media-playback-rate-radio-group',
   'media-fullscreen-button',
   'media-hotkey'
 ]

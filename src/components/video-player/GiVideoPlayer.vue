@@ -51,7 +51,14 @@
             <media-slider-thumb class="c-slider-thumb"></media-slider-thumb>
           </media-volume-slider>
 
-          <media-playback-rate-button class="c-control-btn c-playback-rate-btn"></media-playback-rate-button>
+          <!-- 'commandfor' makes the button open the menu below, instead of cycling through the rates. -->
+          <media-playback-rate-button class="c-control-btn c-playback-rate-btn" :commandfor="rateMenuId"></media-playback-rate-button>
+          <media-menu class="c-rate-menu" :id="rateMenuId" side="top" align="end">
+            <media-menu-content class="c-rate-menu-content">
+              <!-- Video.js generates a <media-menu-radio-item> for each rate. -->
+              <media-playback-rate-radio-group rates="0.5 0.75 1 1.25 1.5 1.75 2 4"></media-playback-rate-radio-group>
+            </media-menu-content>
+          </media-menu>
 
           <media-fullscreen-button class="c-control-btn c-fullscreen-btn">
             <i class="icon-expand c-when-not-fullscreen"></i>
@@ -65,7 +72,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, useId } from 'vue'
 import { resolvePath } from '@/utils/helpers.js'
 
 interface ComponentProps {
@@ -78,6 +85,7 @@ const props = defineProps<ComponentProps>()
 
 const resolvedSrc = computed<string | undefined>(() => resolvePath(props.src))
 const resolvedPoster = computed<string | undefined>(() => props.poster ? resolvePath(props.poster) : undefined)
+const rateMenuId = `rate-menu-${useId()}` // must be unique, since the rate button finds its menu by id.
 
 // The video shows the native controls until Video.js has loaded, so it's still playable if the loading fails.
 const isPlayerReady = ref(false)
@@ -272,9 +280,81 @@ $slider-thumb-size: 0.825rem;
     content: attr(data-rate) "\00D7"; // e.g. "1.5×"
   }
 
+  &[aria-expanded="true"] {
+    background-color: var(--player-feature-color);
+  }
+
   // On narrow screens, give the time slider more room by hiding the less essential playback-rate control.
   @include until($phone_narrow) {
     display: none;
+  }
+}
+
+// --- Playback-rate menu ---
+
+.c-rate-menu {
+  --media-menu-side-offset: 0.5rem;
+  box-sizing: border-box;
+  min-width: 8rem;
+  max-height: var(--media-menu-available-height);
+  padding: 0.375rem;
+  overflow-y: auto;
+  border: none;
+  border-radius: $radius-large;
+  background-color: $background_0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  color: $text_0;
+  font-size: $size_5;
+  font-family: inherit;
+  transform: translateY(-0.5rem);
+
+  // Also hides the menu in the server-rendered HTML, before Video.js has loaded.
+  &:not([data-open]) {
+    display: none;
+  }
+}
+
+.c-rate-menu-content {
+  display: block;
+  outline: none;
+}
+
+// The items (<media-menu-radio-item>) are created by Video.js, not by our template, so they need :deep().
+.c-rate-menu :deep([role="menuitemradio"]) {
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: $radius;
+  outline: none;
+  cursor: pointer;
+  font-size: $size_6;
+
+  // Radio dot
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  &[aria-checked="true"]::before {
+    border: 0.3125rem solid var(--player-feature-color);
+    background-color: $background_0;
+  }
+
+  // Set by Video.js on the item that is hovered, or focused with the arrow keys.
+  &[data-highlighted] {
+    background-color: var(--player-feature-color);
+    color: $background_0;
+
+    &[aria-checked="true"]::before {
+      box-shadow: 0 0 0 1px $background_0;
+    }
   }
 }
 
@@ -419,6 +499,15 @@ $slider-thumb-size: 0.825rem;
   .c-slider-fill {
     forced-color-adjust: none;
     background-color: Highlight;
+  }
+
+  .c-rate-menu {
+    border: 1px solid CanvasText;
+  }
+
+  .c-rate-menu :deep([role="menuitemradio"][data-highlighted]) {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
   }
 }
 </style>
