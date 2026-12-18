@@ -12,7 +12,7 @@ import rehypeKatex from 'rehype-katex';
 import vue from "@astrojs/vue";
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { VIDEOJS_ELEMENTS } from '@/components/video-player/videojs-utils';
+import { VIDEOJS_ELEMENTS } from './src/components/video-player/videojs-utils.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -77,7 +77,7 @@ export default defineConfig({
       appEntrypoint: '/src/_app',
       template: {
         compilerOptions: {
-          isCustomElement: (tag) => VIDEOJS_ELEMENTS.includes(tag)
+          isCustomElement: (tag) => VIDEOJS_ELEMENTS.has(tag)
         }
       }
     })

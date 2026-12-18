@@ -24,3 +24,4 @@ import '@videojs/html/ui/menu-radio-item' // created by <media-playback-rate-rad
 import '@videojs/html/ui/playback-rate-radio-group'
 import '@videojs/html/ui/fullscreen-button'
 import '@videojs/html/ui/hotkey'
+import '@videojs/html/ui/status-announcer'

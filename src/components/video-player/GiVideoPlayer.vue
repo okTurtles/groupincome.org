@@ -9,12 +9,16 @@
       </video>
 
       <media-gesture type="tap" pointer="mouse" action="togglePaused" region="center"></media-gesture>
+      <media-gesture type="tap" pointer="touch" action="toggleControls"></media-gesture>
       <media-gesture type="doubletap" action="toggleFullscreen" region="center"></media-gesture>
       <media-hotkey keys="Space" action="togglePaused"></media-hotkey>
       <media-hotkey keys="m" action="toggleMuted"></media-hotkey>
       <media-hotkey keys="f" action="toggleFullscreen"></media-hotkey>
       <media-hotkey keys="ArrowRight" action="seekStep" :value="10"></media-hotkey>
       <media-hotkey keys="ArrowLeft" action="seekStep" :value="-10"></media-hotkey>
+
+      <!-- Announces state changes (play/pause, volume, seek, fullscreen...) to screen readers. -->
+      <media-status-announcer class="sr-only"></media-status-announcer>
 
       <media-play-button class="c-play-button-large">
         <i class="icon-play"></i>
@@ -37,7 +41,9 @@
             <media-slider-value class="c-slider-value" type="pointer"></media-slider-value>
           </media-time-slider>
 
-          <media-time class="c-time" type="current"></media-time>
+          <!-- Like Plyr: show the total duration until playback starts, then the current time. -->
+          <media-time class="c-time c-time-duration" type="duration"></media-time>
+          <media-time class="c-time c-time-current" type="current"></media-time>
 
           <media-mute-button class="c-control-btn c-mute-btn">
             <i class="icon-volume-mute c-when-muted"></i>
@@ -485,6 +491,12 @@ $slider-thumb-size: 0.825rem;
 .c-mute-btn[data-muted] .c-when-unmuted,
 .c-fullscreen-btn:not([data-fullscreen]) .c-when-fullscreen,
 .c-fullscreen-btn[data-fullscreen] .c-when-not-fullscreen {
+  display: none;
+}
+
+// [data-started] stays on the controls once playback has started, even when the video is paused.
+.c-controls-content:not([data-started]) .c-time-current,
+.c-controls-content[data-started] .c-time-duration {
   display: none;
 }
 

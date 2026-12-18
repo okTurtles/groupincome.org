@@ -1,4 +1,4 @@
-export const VIDEOJS_ELEMENTS: string[] = [
+export const VIDEOJS_ELEMENTS: Set<string> = new Set([
   'media-i18n',
   'video-player',
   'media-container',
@@ -21,5 +21,6 @@ export const VIDEOJS_ELEMENTS: string[] = [
   'media-menu-radio-item',
   'media-playback-rate-radio-group',
   'media-fullscreen-button',
-  'media-hotkey'
-]
+  'media-hotkey',
+  'media-status-announcer'
+])
