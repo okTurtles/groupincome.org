@@ -16,6 +16,8 @@
       <media-hotkey keys="f" action="toggleFullscreen"></media-hotkey>
       <media-hotkey keys="ArrowRight" action="seekStep" :value="10"></media-hotkey>
       <media-hotkey keys="ArrowLeft" action="seekStep" :value="-10"></media-hotkey>
+      <media-hotkey keys="ArrowUp" action="volumeStep"></media-hotkey>
+      <media-hotkey keys="ArrowDown" action="volumeStep"></media-hotkey>
 
       <!-- Announces state changes (play/pause, volume, seek, fullscreen...) to screen readers. -->
       <media-status-announcer class="sr-only"></media-status-announcer>
@@ -41,7 +43,6 @@
             <media-slider-value class="c-slider-value" type="pointer"></media-slider-value>
           </media-time-slider>
 
-          <!-- Like Plyr: show the total duration until playback starts, then the current time. -->
           <media-time class="c-time c-time-duration" type="duration"></media-time>
           <media-time class="c-time c-time-current" type="current"></media-time>
 
@@ -154,6 +155,10 @@ $slider-thumb-size: 0.825rem;
   overflow: hidden;
   background-color: var(--player-container-bg-color);
   direction: ltr; // Media controls keep their left-to-right order on RTL pages too.
+
+  &:focus {
+    outline: none;
+  }
 }
 
 .c-video {
