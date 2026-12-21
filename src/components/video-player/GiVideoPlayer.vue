@@ -4,7 +4,13 @@
   <video-player class="c-player">
     <media-container class="c-media-container">
       <!-- When the video.js player isn't ready yet or fails to load, show the native controls as a fallback. -->
-      <video class="c-video" playsinline :controls="!isPlayerReady" :poster="resolvedPoster">
+      <video ref="videoEl"
+        class="c-video"
+        playsinline
+        :controls="!isPlayerReady"
+        :poster="resolvedPoster"
+        @volumechange="saveSettings(['volume', 'muted'])"
+        @ratechange="saveSettings(['playbackRate'])">
         <source :src="resolvedSrc" :type="mimeType" />
       </video>
 
@@ -79,7 +85,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, useId } from 'vue'
+import { computed, onMounted, ref, useId, useTemplateRef } from 'vue'
 import { resolvePath } from '@/utils/helpers.js'
 
 interface ComponentProps {
@@ -97,7 +103,41 @@ const rateMenuId = `rate-menu-${useId()}` // must be unique, since the rate butt
 // The video shows the native controls until Video.js has loaded, so it's still playable if the loading fails.
 const isPlayerReady = ref(false)
 
+// Video.js doesn't remember the user's settings, so we keep them in localStorage, shared by all the players.
+// (Same as in the Group Income app: https://github.com/okTurtles/group-income/pull/3208)
+type MediaSetting = 'volume' | 'muted' | 'playbackRate'
+type MediaSettings = Partial<Record<MediaSetting, number | boolean>>
+const SETTINGS_STORAGE_KEY = 'media-player-settings'
+
+const videoEl = useTemplateRef<HTMLVideoElement>('videoEl')
+
+const loadSettings = (): MediaSettings => JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) || '{}')
+
+const restoreSettings = (keys: MediaSetting[]) => {
+  try {
+    const settings = loadSettings()
+    keys.forEach(key => {
+      if (key in settings) Object.assign(videoEl.value!, { [key]: settings[key] })
+    })
+  } catch (err) {
+    // e.g. localStorage is blocked, or it has an invalid value.
+    console.warn('GiVideoPlayer.vue: failed to restore the player settings:', err)
+  }
+}
+
+const saveSettings = (keys: MediaSetting[]) => {
+  try {
+    const settings = loadSettings()
+    keys.forEach(key => { settings[key] = videoEl.value![key] })
+    localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings))
+  } catch (err) {
+    console.warn('GiVideoPlayer.vue: failed to save the player settings:', err)
+  }
+}
+
 onMounted(async () => {
+  restoreSettings(['volume', 'muted', 'playbackRate'])
+
   try {
     // Lazy-load the Video.js elements so that they don't become part of the initial JS of the page.
     await import('./videojs-elements')
