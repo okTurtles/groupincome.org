@@ -18,7 +18,7 @@ With each release, Group Income moves further beyond its experimental roots. We 
 
 Group Income 2.9 is the first release that makes it trivial to self-host Group Income.
 
-You can run this release by fetching `okturtles/groupincome:2.9.3` [from DockerHub](https://hub.docker.com/r/okturtles/groupincome).
+You can run this release by fetching `okturtles/groupincome:2.9.4` [from DockerHub](https://hub.docker.com/r/okturtles/groupincome).
 
 <a href="https://hub.docker.com/r/okturtles/groupincome"><img src="/wp-content/uploads/2026/12/dgi.jpg" class="aligncenter" width="987" alt="Group Income logo next to docker logo." /></a>
 
@@ -146,7 +146,7 @@ These are just a few highlights of this release. Here is everything new in this 
 - Fixed cases where members couldn't get the keys needed to read a channel
 - App version in settings now shows the correct number
 
-[Full release notes](https://github.com/okTurtles/group-income/releases/tag/v2.9.3)
+[Full release notes](https://github.com/okTurtles/group-income/releases/tag/v2.9.4)
 
 -----
 
