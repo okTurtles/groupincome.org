@@ -2,12 +2,12 @@
 title: Group Income 2.9
 description: Robustness and Polish
 author: Group Income Team
-date: December 16, 2026
+date: December 25, 2026
 image: '/wp-content/uploads/2026/12/gi_2.9.jpg'
-isoDate: '2026-12-16T07:00:00Z'
-pubDate: '2026-12-16T07:00:00Z'
+isoDate: '2026-12-25T07:00:00Z'
+pubDate: '2026-12-25T07:00:00Z'
 layout: "../layouts/BlogPost.astro"
-permalink: /2026/16/group-income-2.9/
+permalink: /2026/12/group-income-2.9/
 categories:
     - Releases
 ---
