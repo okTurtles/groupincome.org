@@ -3,17 +3,29 @@
    The visitor's preferred language is detected client-side via getRedirectLocale() (a static
    site has no server to read the Accept-Language header); visitors with JavaScript disabled
    fall back to the default language via the <noscript> tag below. */
+import BaseHead from '@/components/BaseHead.astro'
+import { SITE_TITLE, SITE_DESCRIPTION } from '@/config'
 import { defaultLanguage } from '@/i18n/utils'
 
-const baseUrl = import.meta.env.BASE_URL
+const defaultPageUrl = `${import.meta.env.BASE_URL}${defaultLanguage}/`
 ---
 
-<script>
-  import { getRedirectLocale } from '@/i18n/utils'
-  window.location.replace(`${import.meta.env.BASE_URL}${getRedirectLocale()}/`)
-</script>
+<!DOCTYPE html>
+<html lang={defaultLanguage}>
+  <head>
+    <!-- Search engines and link previews that don't follow the redirect read these tags. -->
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <link rel="canonical" href={new URL(defaultPageUrl, Astro.url)} />
 
-<!-- Fallback for visitors with JavaScript disabled: redirect to the default language. -->
-<noscript>
-  <meta http-equiv="refresh" content={`0;url=${baseUrl}${defaultLanguage}/`} />
-</noscript>
+    <script>
+      import { getRedirectLocale } from '@/i18n/utils'
+      window.location.replace(`${import.meta.env.BASE_URL}${getRedirectLocale()}/`)
+    </script>
+
+    <!-- Fallback for visitors with JavaScript disabled: redirect to the default language. -->
+    <noscript>
+      <meta http-equiv="refresh" content={`0;url=${defaultPageUrl}`} />
+    </noscript>
+  </head>
+  <body></body>
+</html>
