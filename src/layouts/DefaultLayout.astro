@@ -22,7 +22,7 @@ const _description = description || SITE_DESCRIPTION;
 <!DOCTYPE html>
 <html lang={locale || 'en'} dir={langDir || 'ltr'}>
 	<head>
-		<BaseHead title={_title} description={_description} image={image || ''} />
+		<BaseHead title={_title} description={_description} image={image} />
 	</head>
 	<body data-locale={locale} data-page-type={pageType}>
 		<PageWrapper client:load>
